@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Airbnb Host Price Benchmark</title>
+<meta name="description" content="Compare an asking price with similar New York City Airbnb listings from a late-2022 snapshot.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="wrap top">
+  <div>
+    <h1 data-i18n="title"></h1>
+    <p class="lead" data-i18n="lead"></p>
+  </div>
+  <button id="lang" type="button" class="ghost"></button>
+</header>
+
+<main class="wrap">
+  <section class="card intro">
+    <div><h2 data-i18n="whatH"></h2><p data-i18n="what"></p></div>
+    <div><h2 data-i18n="howH"></h2><ol><li data-i18n="how1"></li><li data-i18n="how2"></li><li data-i18n="how3"></li></ol></div>
+  </section>
+
+  <section id="tool">
+    <h2 data-i18n="toolH"></h2>
+    <form class="card filters" onsubmit="return false">
+      <label><span data-i18n="borough"></span><select id="f-borough"></select></label>
+      <label><span data-i18n="hood"></span><select id="f-hood"></select></label>
+      <label><span data-i18n="room"></span><select id="f-room"></select></label>
+      <label><span data-i18n="guests"></span><select id="f-guests"></select></label>
+      <label><span data-i18n="band"></span><select id="f-band"></select></label>
+      <label><span data-i18n="mine"></span><input id="f-price" type="number" min="10" max="1000" step="5" inputmode="numeric"></label>
+    </form>
+
+    <div class="stats" aria-live="polite">
+      <div class="card stat"><span data-i18n="sN"></span><b id="s-n"></b></div>
+      <div class="card stat wide"><span data-i18n="sRange"></span><b id="s-range"></b></div>
+      <div class="card stat"><span data-i18n="sMed"></span><b id="s-med"></b></div>
+      <div class="card stat"><span data-i18n="sShare"></span><b id="s-share"></b></div>
+    </div>
+    <p id="verdict" class="verdict" role="status"></p>
+
+    <div class="two">
+      <figure class="card"><figcaption><strong data-i18n="histH"></strong><small data-i18n="histS"></small></figcaption><div id="hist"></div></figure>
+      <figure class="card"><figcaption><strong data-i18n="mapH"></strong><small data-i18n="mapS"></small></figcaption>
+        <div class="legend" id="map-legend"></div><div class="mapbox"><canvas id="map" role="img"></canvas></div></figure>
+    </div>
+  </section>
+
+  <section id="findings">
+    <h2 data-i18n="findH"></h2>
+    <figure class="card"><figcaption><strong data-i18n="c1H"></strong><small data-i18n="c1S"></small></figcaption><div id="c-borough"></div></figure>
+    <figure class="card"><figcaption><strong data-i18n="c2H"></strong><small data-i18n="c2S"></small></figcaption><div class="legend" id="room-legend"></div><div id="c-room"></div></figure>
+    <figure class="card"><figcaption><strong data-i18n="c3H"></strong><small data-i18n="c3S"></small></figcaption><div id="c-heat" class="scroll"></div></figure>
+    <figure class="card"><figcaption><strong data-i18n="c4H"></strong><small data-i18n="c4S"></small></figcaption><div id="c-city"></div></figure>
+    <figure class="card"><figcaption><strong data-i18n="c5H"></strong><small id="c5S"></small></figcaption><div class="legend" id="div-legend"></div><div id="c-match"></div><p class="takeaway" id="match-note"></p></figure>
+    <figure class="card"><figcaption><strong data-i18n="c6H"></strong><small data-i18n="c6S"></small></figcaption><div id="c-spread"></div></figure>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="dataH"></h2>
+    <p id="data-note"></p>
+    <p data-i18n="limits"></p>
+    <ul>
+      <li><a href="https://insideairbnb.com" rel="noopener">Inside Airbnb</a> (CC BY 4.0)</li>
+      <li><a href="https://data.ny.gov/Transportation/MTA-Subway-Stations/39hk-dx4f" rel="noopener">MTA Subway Stations, New York State Open Data</a></li>
+    </ul>
+    <p class="muted" data-i18n="disclaimer"></p>
+  </section>
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+<script src="data/listings.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
